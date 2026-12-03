@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOUA AUREL — Portfolio BTS SIO SISR</title>
+<meta name="description" content="Portfolio de Boua Aurel, BTS SIO option SISR : missions, veille technologique Cloud Computing, épreuves E5 et E6.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #000000;
+  --surface: #121212;
+  --line: #2b2b2b;
+  --ash: #8d8a85;
+  --bone: #e8e5df;
+  --white: #ffffff;
+  --nav-h: 60px;
+  --pad: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  font-variation-settings: "wdth" 100;
+  background: var(--black);
+  color: var(--bone);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+::selection { background: var(--bone); color: var(--black); }
+:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+
+/* Display type: the one loud thing */
+.display {
+  font-weight: 900;
+  font-stretch: 62%;
+  font-variation-settings: "wdth" 62;
+  text-transform: uppercase;
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+
+/* NAV */
+nav {
+  position: fixed; inset: 0 0 auto 0; height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--pad);
+  background: var(--black);
+  border-bottom: 1px solid var(--line);
+  z-index: 100;
+}
+.nav-logo {
+  font-weight: 900; font-variation-settings: "wdth" 62; font-size: 1.5rem;
+  text-transform: uppercase; text-decoration: none; color: var(--white);
+  letter-spacing: 0.02em; line-height: 1;
+}
+.nav-links { display: flex; list-style: none; gap: 0; }
+.nav-links a {
+  display: block; padding: 0 0.95rem; line-height: var(--nav-h);
+  text-decoration: none; text-transform: uppercase;
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em;
+  color: var(--ash);
+  transition: color .15s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a.nav-active { color: var(--white); box-shadow: inset 0 -2px 0 var(--white); }
+.burger {
+  display: none; background: none; border: 1px solid var(--line); color: var(--white);
+  font: 600 0.75rem 'Archivo', sans-serif; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 0.5rem 0.8rem; cursor: pointer;
+}
+@media (max-width: 900px) {
+  .burger { display: block; }
+  .nav-links {
+    display: none; position: absolute; top: var(--nav-h); left: 0; right: 0;
+    flex-direction: column; background: var(--black); border-bottom: 1px solid var(--line);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { line-height: 1; padding: 1.1rem var(--pad); border-top: 1px solid var(--line); }
+  .nav-links a.nav-active { box-shadow: inset 3px 0 0 var(--white); }
+}
+
+/* PAGES */
+.page { display: none; padding-top: var(--nav-h); min-height: 100vh; }
+.page.active { display: block; }
+.wrap { padding: 0 var(--pad); max-width: 1440px; margin: 0 auto; }
+
+/* HERO */
+.hero { padding: clamp(2rem, 6vh, 4rem) var(--pad) 0; max-width: 1440px; margin: 0 auto; }
+.hero-meta {
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ash); padding-bottom: 1.25rem; border-bottom: 1px solid var(--line);
+}
+.hero-name { font-size: clamp(2.6rem, 6vw, 5.5rem); margin: 3rem 0 0.5rem; line-height: 0.95; }
+.hero-name span { display: inline-block; margin-right: 0.18em; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-name span { animation: rise .9s cubic-bezier(.2,.7,.1,1) both; }
+  .hero-name span:nth-child(2) { animation-delay: .12s; }
+  @keyframes rise { from { clip-path: inset(100% 0 0 0); transform: translateY(12%); } to { clip-path: inset(0 0 0 0); transform: none; } }
+}
+.hero-bottom {
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem;
+  border-top: 1px solid var(--line); margin-top: 2rem; padding: 2rem 0 3rem;
+}
+.hero-bottom .role { font-size: 1.35rem; font-weight: 500; color: var(--white); line-height: 1.35; max-width: 32ch; }
+.hero-bottom .lead { color: var(--ash); max-width: 60ch; }
+.actions { display: flex; gap: 0; flex-wrap: wrap; margin-top: 2rem; }
+.btn {
+  display: inline-block; text-decoration: none; cursor: pointer;
+  font: 700 0.8rem 'Archivo', sans-serif; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 1.05rem 1.5rem; border: 1px solid var(--bone); color: var(--bone); background: transparent;
+  margin: 0 -1px -1px 0; transition: background .15s, color .15s;
+}
+.btn:hover, .btn.solid { background: var(--bone); color: var(--black); }
+.btn.solid:hover { background: transparent; color: var(--bone); }
+
+.stack {
+  display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; list-style: none;
+  font-size: 0.85rem; color: var(--bone); margin-top: 1.5rem;
+}
+.stack li::before { content: "+ "; color: var(--ash); }
+
+.triad { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+.triad > div { padding: 2rem 2rem 2.5rem 0; }
+.triad > div + div { border-left: 1px solid var(--line); padding-left: 2rem; }
+.triad h3 { font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 0.6rem; }
+.triad p { color: var(--ash); font-size: 0.92rem; }
+
+/* PAGE HEADER */
+.page-head { padding: clamp(3rem, 9vh, 6rem) 0 2rem; border-bottom: 1px solid var(--line); }
+.page-head h1 { font-size: clamp(4rem, 15vw, 13rem); }
+.page-head .sub {
+  margin-top: 1.5rem; display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+  color: var(--ash); font-size: 0.95rem;
+}
+.page-head .sub strong { color: var(--white); font-weight: 600; }
+.page-head .sub p { max-width: 62ch; }
+
+/* GENERIC BLOCKS */
+.block { padding: 3.5rem 0; border-bottom: 1px solid var(--line); }
+.block h2 { font-size: clamp(2.2rem, 6vw, 4.5rem); margin-bottom: 1.8rem; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.cols > div { padding: 1.6rem 1.6rem 2rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.cols h3 { font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+.cols p { color: var(--ash); font-size: 0.92rem; }
+.cols .ex { margin-top: 1rem; font-size: 0.82rem; color: var(--bone); }
+.prose { display: grid; grid-template-columns: 220px 1fr; gap: 1rem 3rem; padding: 1.6rem 0; border-top: 1px solid var(--line); }
+.prose:first-of-type { border-top: 0; }
+.prose h3 { font-size: 0.85rem; font-weight: 700; color: var(--white); text-transform: uppercase; letter-spacing: 0.1em; }
+.prose p { color: var(--ash); max-width: 70ch; }
+
+/* BTS */
+.split { display: grid; grid-template-columns: 1fr 1fr; border-left: 1px solid var(--line); }
+.split > article { border-right: 1px solid var(--line); padding: 2.5rem 2rem 3rem; }
+.split > article.mine { background: var(--bone); color: var(--black); }
+.split > article.mine h2, .split > article.mine h3 { color: var(--black); }
+.split > article.mine p, .split > article.mine .tags li { color: #3a3835; border-color: #b9b5ae; }
+.split h2 { font-size: clamp(2.8rem, 7vw, 5.5rem); }
+.split .tag-mine { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid currentColor; padding: 0.3rem 0.6rem; margin-bottom: 1.4rem; }
+.split .long { font-weight: 600; margin: 0.6rem 0 1.4rem; }
+.split h3 { font-size: 1rem; font-weight: 700; color: var(--white); margin: 1.4rem 0 0.3rem; }
+.split p { color: var(--ash); font-size: 0.92rem; }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
+.tags li { font-size: 0.78rem; border: 1px solid var(--line); padding: 0.3rem 0.6rem; color: var(--bone); }
+
+/* CERTIFS */
+.certif { display: grid; grid-template-columns: 120px 1fr auto; gap: 2rem; align-items: center; padding: 2rem 0; border-bottom: 1px solid var(--line); }
+.certif img { width: 120px; height: 120px; object-fit: contain; filter: grayscale(1) contrast(1.1); transition: filter .2s; }
+.certif:hover img { filter: none; }
+.certif h3 { font-size: clamp(1.6rem, 3.5vw, 2.6rem); }
+.certif .by { color: var(--ash); margin: 0.4rem 0 0.8rem; }
+
+/* VEILLE */
+.statement { font-size: clamp(3rem, 10vw, 9rem); padding: 3rem 0; border-bottom: 1px solid var(--line); }
+.statement small { display: block; font: 600 0.78rem 'Archivo', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ash); margin-bottom: 1.2rem; font-variation-settings: "wdth" 100; }
+.figures { display: grid; grid-template-columns: repeat(3, 1fr); border-left: 1px solid var(--line); border-top: 1px solid var(--line); }
+.figures > div { padding: 2rem 1.6rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.figures .num { font-size: clamp(3.5rem, 8vw, 6.5rem); }
+.figures .label { color: var(--ash); font-size: 0.9rem; margin-top: 0.8rem; max-width: 30ch; }
+.note { color: var(--ash); font-size: 0.82rem; margin-top: 1rem; }
+.sources { list-style: none; border-top: 1px solid var(--line); }
+.sources li { border-bottom: 1px solid var(--line); }
+.sources a { display: grid; grid-template-columns: 1fr auto; gap: 1rem; padding: 1.1rem 0; text-decoration: none; }
+.sources a strong { color: var(--white); font-weight: 600; }
+.sources a span { color: var(--ash); }
+.sources a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.feed { border-top: 1px solid var(--line); }
+.feed article { display: grid; grid-template-columns: 140px 1fr; gap: 1.5rem; padding: 1.6rem 0; border-bottom: 1px solid var(--line); }
+.feed time { color: var(--ash); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.feed h3 { font-size: 1.15rem; font-weight: 700; color: var(--white); }
+.feed h3 a { text-decoration: none; }
+.feed h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.feed .src { color: var(--ash); font-size: 0.82rem; margin: 0.2rem 0 0.6rem; }
+.feed p { color: var(--bone); max-width: 70ch; font-size: 0.95rem; }
+.feed .empty { padding: 2rem 0; color: var(--ash); }
+
+/* MISSIONS */
+.filters { display: flex; flex-wrap: wrap; padding: 2rem 0; border-bottom: 1px solid var(--line); }
+.filter-btn {
+  font: 700 0.75rem 'Archivo', sans-serif; letter-spacing: 0.12em; text-transform: uppercase;
+  background: transparent; color: var(--ash); border: 1px solid var(--line); padding: 0.8rem 1.1rem;
+  margin: 0 -1px -1px 0; cursor: pointer;
+}
+.filter-btn:hover { color: var(--white); }
+.filter-btn.active { background: var(--bone); color: var(--black); border-color: var(--bone); }
+.mission { display: grid; grid-template-columns: minmax(140px, 22%) 1fr; gap: 0 3rem; padding: 3rem 0; border-bottom: 1px solid var(--line); }
+.mission .n { font-size: clamp(6rem, 14vw, 12rem); color: transparent; -webkit-text-stroke: 1.5px var(--bone); }
+.mission .kind { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ash); margin-bottom: 0.8rem; }
+.mission h2 { font-size: clamp(1.7rem, 3.4vw, 2.8rem); font-weight: 800; color: var(--white); line-height: 1.08; letter-spacing: -0.01em; max-width: 26ch; }
+.mission .tags { margin: 1.2rem 0 1.6rem; }
+.mission .obj { font-size: 1.05rem; color: var(--bone); max-width: 70ch; margin-bottom: 1.6rem; }
+.mission ul.done { list-style: none; border-top: 1px solid var(--line); }
+.mission ul.done li { padding: 0.75rem 0 0.75rem 1.6rem; border-bottom: 1px solid var(--line); color: var(--ash); font-size: 0.93rem; position: relative; max-width: 90ch; }
+.mission ul.done li::before { content: "—"; position: absolute; left: 0; color: var(--bone); }
+.mission code { font-family: ui-monospace, Menlo, monospace; font-size: 0.85em; color: var(--white); }
+.mission .problem { margin-top: 1.6rem; padding: 1.4rem 1.6rem; background: var(--bone); color: var(--black); max-width: 90ch; }
+.mission .problem b { display: block; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.4rem; }
+.mission .btn { margin-top: 1.8rem; }
+
+/* E6 */
+.checks { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.checks li { padding: 1.4rem 1.6rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--white); font-weight: 600; }
+.download { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; padding: 2.2rem 0; border-bottom: 1px solid var(--line); }
+.download h3 { font-size: clamp(1.5rem, 3vw, 2.3rem); }
+.download p { color: var(--ash); max-width: 70ch; margin-top: 0.6rem; }
+
+/* FOOTER */
+footer { border-top: 1px solid var(--line); margin-top: 0; }
+footer .wrap { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; padding-top: 3rem; padding-bottom: 2rem; }
+footer .big { font-size: clamp(3rem, 9vw, 8rem); }
+footer p { color: var(--ash); font-size: 0.85rem; text-align: right; }
+
+.back-to-top {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 90;
+  background: var(--bone); color: var(--black); border: 0; cursor: pointer;
+  font: 700 0.72rem 'Archivo', sans-serif; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 0.8rem 1rem; opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.back-to-top.show { opacity: 1; pointer-events: auto; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero-bottom, .split, .prose, .download, .certif { grid-template-columns: 1fr; }
+  .hero-bottom { gap: 1.5rem; }
+  .triad, .figures, .checks { grid-template-columns: 1fr; }
+  .triad > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+  .mission { grid-template-columns: 1fr; }
+  .mission .n { font-size: 6rem; margin-bottom: 1rem; }
+  .feed article { grid-template-columns: 1fr; gap: 0.4rem; }
+  .certif img { width: 88px; height: 88px; }
+  footer p { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#accueil" onclick="showPage('accueil')">Boua Aurel</a>
+  <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" onclick="toggleMenu(this)">Menu</button>
+  <ul class="nav-links">
+    <li><a href="#accueil" onclick="showPage('accueil')" data-nav="accueil">Accueil</a></li>
+    <li><a href="#bts" onclick="showPage('bts')" data-nav="bts">BTS SIO</a></li>
+    <li><a href="#certifs" onclick="showPage('certifs')" data-nav="certifs">Certifications</a></li>
+    <li><a href="#veille" onclick="showPage('veille')" data-nav="veille">Veille E5</a></li>
+    <li><a href="#dossier" onclick="showPage('dossier')" data-nav="dossier">Missions E5</a></li>
+    <li><a href="#e6" onclick="showPage('e6')" data-nav="e6">Épreuve E6</a></li>
+  </ul>
+</nav>
+
+<!-- ACCUEIL -->
+<main id="page-accueil" class="page active">
+  <section class="hero">
+    <div class="hero-meta">
+      <span>BTS SIO option SISR</span>
+      <span>Candidat session 2027</span>
+    </div>
+    <h1 class="display hero-name"><span>Boua</span><span>Aurel</span></h1>
+    <div class="hero-bottom">
+      <div>
+        <p class="role">Solutions d'infrastructure, systèmes et réseaux.</p>
+        <div class="actions">
+          <a class="btn solid" href="#dossier" onclick="showPage('dossier')">Voir mes missions</a>
+          <a class="btn" href="docs/cv_aurel.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+          <a class="btn" href="#e6" onclick="showPage('e6')">Fiche descriptive E6</a>
+        </div>
+      </div>
+      <div>
+        <p class="lead">Passionné par l'architecture des systèmes d'information, les infrastructures réseaux, la virtualisation et l'administration système. Actuellement en formation BTS SIO SISR, avec une expérience concrète acquise en entreprise chez Klesia.</p>
+        <ul class="stack">
+          <li>Cisco CCNA et VLAN</li>
+          <li>Windows Server</li>
+          <li>Active Directory</li>
+          <li>Microsoft Intune</li>
+          <li>Windows Autopilot</li>
+          <li>ServiceNow</li>
+          <li>GLPI</li>
+          <li>pfSense et Zabbix</li>
+          <li>Linux et virtualisation</li>
+          <li>PowerShell</li>
+          <li>Cloud Computing et AWS</li>
+        </ul>
+      </div>
+    </div>
+    <div class="triad">
+      <div>
+        <h3>Réseaux et protocoles</h3>
+        <p>Configuration de switchs et routeurs Cisco, adressage IP, routage statique et dynamique, création de VLAN et routage inter-VLAN (802.1Q), liaisons WAN.</p>
+      </div>
+      <div>
+        <h3>Systèmes et annuaire</h3>
+        <p>Administration de Windows Server, Active Directory (utilisateurs, groupes et GPO), gestion de parc avec GLPI et conformité avec Microsoft Intune.</p>
+      </div>
+      <div>
+        <h3>Support et déploiement</h3>
+        <p>Masterisation et télédéploiement via Windows Autopilot, gestion des incidents N1/N2 via ServiceNow et GLPI, diagnostic matériel et accompagnement utilisateur.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- BTS SIO -->
+<main id="page-bts" class="page">
+  <div class="wrap">
+    <header class="page-head">
+      <h1 class="display">Le BTS SIO</h1>
+      <div class="sub">
+        <strong>Services informatiques aux organisations</strong>
+        <p>Le BTS SIO forme des professionnels capables de répondre aux besoins informatiques des entreprises et des administrations, à travers deux spécialités distinctes.</p>
+      </div>
+    </header>
+    <div class="split">
+      <article class="mine">
+        <span class="tag-mine">Mon option</span>
+        <h2 class="display">SISR</h2>
+        <p class="long">Solutions d'infrastructure, systèmes et réseaux</p>
+        <p>L'option SISR forme des spécialistes de l'administration réseau, de la maintenance des infrastructures et de la sécurité des parcs informatiques.</p>
+        <h3>Support et mise à disposition des services</h3>
+        <p>Assister les utilisateurs, maintenir les postes et serveurs en condition opérationnelle, gérer le parc et superviser le réseau.</p>
+        <h3>Administration des systèmes et des réseaux</h3>
+        <p>Concevoir, configurer et administrer les réseaux locaux (VLAN, routage, pare-feu) et les environnements serveurs (AD, DNS, DHCP, virtualisation).</p>
+        <h3>Cybersécurité des infrastructures</h3>
+        <p>Protéger les données, appliquer des politiques de sécurité strictes, gérer les accès et analyser les vulnérabilités.</p>
+        <h3>Débouchés</h3>
+        <ul class="tags">
+          <li>Administrateur systèmes et réseaux</li>
+          <li>Technicien réseaux et télécoms</li>
+          <li>Technicien support et déploiement</li>
+          <li>Technicien infrastructure</li>
+          <li>Pilote d'exploitation</li>
+          <li>Technicien de production</li>
+        </ul>
+      </article>
+      <article>
+        <h2 class="display">SLAM</h2>
+        <p class="long">Solutions logicielles et applications métier</p>
+        <p>L'option SLAM forme des concepteurs et développeurs de logiciels et d'applications au service des processus métiers des organisations.</p>
+        <h3>Développement d'applications</h3>
+        <p>Concevoir, coder, tester et déployer des applications web, mobiles ou desktop répondant aux besoins des utilisateurs.</p>
+        <h3>Gestion et intégration des données</h3>
+        <p>Modéliser et administrer les bases de données relationnelles, assurer l'intégrité et la disponibilité des données.</p>
+        <h3>Cybersécurité applicative</h3>
+        <p>Sécuriser le code source, prévenir les failles courantes (injections, authentification) et protéger les données utilisateurs.</p>
+        <h3>Débouchés</h3>
+        <ul class="tags">
+          <li>Développeur d'applications</li>
+          <li>Analyste programmeur</li>
+          <li>Intégrateur web</li>
+          <li>Développeur web et mobile</li>
+          <li>Gestionnaire de bases de données</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</main>
+
+<!-- CERTIFICATIONS -->
+<main id="page-certifs" class="page">
+  <div class="wrap">
+    <header class="page-head">
+      <h1 class="display">Certifications</h1>
+      <div class="sub">
+        <strong>Cisco Networking Academy</strong>
+        <p>Ces certifications reconnues par les professionnels attestent de mes compétences en fondamentaux réseaux et en cybersécurité.</p>
+      </div>
+    </header>
+    <div class="certif">
+      <img src="https://images.credly.com/size/200x200/images/af8c6b4e-fc31-47c4-8dcb-eb7a2065dc5b/I2CS__1_.png" alt="Badge Cisco Introduction to Cybersecurity">
+      <div>
+        <h3 class="display">Introduction to Cybersecurity</h3>
+        <p class="by">Cisco Networking Academy. Badge officiel vérifié sur Credly.</p>
+        <ul class="tags"><li>Principes de cybersécurité</li><li>Menaces et attaques courantes</li><li>Protection des données</li></ul>
+      </div>
+      <a class="btn" href="https://www.credly.com/badges/8efac6ad-b29c-4bab-afd1-b12bbb709c11/linked_in" target="_blank" rel="noopener">Vérifier le badge</a>
+    </div>
+    <div class="certif">
+      <img src="https://images.credly.com/size/200x200/images/5bdd6a39-3e03-4444-9510-ecff80c9ce79/image.png" alt="Badge Cisco Networking Basics">
+      <div>
+        <h3 class="display">Networking Basics</h3>
+        <p class="by">Cisco Networking Academy. Badge officiel vérifié sur Credly.</p>
+        <ul class="tags"><li>Modèles OSI et TCP/IP</li><li>Adressage IPv4 et IPv6</li><li>Câblage et commutateurs</li></ul>
+      </div>
+      <a class="btn" href="https://www.credly.com/badges/4c0a98eb-65cc-4611-b9e9-b5e3d067f687/public_url" target="_blank" rel="noopener">Vérifier le badge</a>
+    </div>
+  </div>
+</main>
+
+<!-- VEILLE -->
+<main id="page-veille" class="page">
+  <div class="wrap">
+    <header class="page-head">
+      <h1 class="display">Veille</h1>
+      <div class="sub">
+        <strong>Épreuve E5, suivi et analyse des évolutions du secteur IT</strong>
+        <p>La veille technologique consiste à rechercher, surveiller et analyser en continu les innovations, les nouvelles technologies, les outils et les évolutions normatives de l'informatique. Elle permet d'anticiper les mutations, de faire évoluer les infrastructures et de prendre les meilleures décisions d'architecture.</p>
+      </div>
+    </header>
+
+    <p class="display statement"><small>Thème retenu</small>Le développement du Cloud Computing</p>
+
+    <section class="block">
+      <h2 class="display">Fil de veille</h2>
+      <div class="feed" id="feed">
+        <p class="empty">Chaque vendredi, un nouvel article sur le Cloud Computing est sélectionné, résumé et ajouté ici.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="prose">
+        <h3>Pourquoi ce sujet</h3>
+        <p>Le Cloud Computing transforme la gestion des infrastructures et des serveurs d'entreprise. En tant que futur administrateur systèmes et réseaux, la maîtrise des modèles cloud (IaaS, PaaS, SaaS) et des environnements hybrides est désormais incontournable.</p>
+      </div>
+      <div class="prose">
+        <h3>Utilité pour les entreprises</h3>
+        <p>Le cloud permet de réduire les investissements matériels (passage du CAPEX à l'OPEX), d'accéder aux ressources depuis n'importe où avec une haute disponibilité (SLA de 99,99 %), et d'adapter la puissance de calcul à la demande.</p>
+      </div>
+      <div class="prose">
+        <h3>Ce que la veille m'a apporté</h3>
+        <p>Comprendre les différents modèles de cloud, étudier l'offre des leaders (AWS, Microsoft Azure, Google Cloud Platform) et mettre en pratique ces concepts en déployant des instances virtuelles (AWS EC2) et du stockage objet (AWS S3).</p>
+      </div>
+      <div class="prose">
+        <h3>Méthodologie</h3>
+        <p>Une veille automatisée tourne chaque vendredi matin : recherche des actualités Cloud de la semaine sur des sources fiables, sélection d'un article, vérification de sa date et de son contenu, puis résumé avec les notions clés. Le résumé m'est envoyé par e-mail et publié automatiquement dans le fil de veille de ce site.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="display">Pourquoi un tel essor</h2>
+      <div class="cols">
+        <div><h3>Réduction des coûts</h3><p>Plus d'achat, de maintenance, de climatisation ni de renouvellement de serveurs physiques sur site.</p></div>
+        <div><h3>Accessibilité globale</h3><p>Accès sécurisé aux applications et aux données depuis n'importe quel poste connecté (télétravail, multi-sites).</p></div>
+        <div><h3>Mises à jour automatisées</h3><p>Maintenance, patchs de sécurité et correctifs appliqués de manière transparente par le fournisseur.</p></div>
+        <div><h3>Déploiement rapide</h3><p>Un serveur ou un service réseau complet provisionné en quelques minutes grâce à l'automatisation et à l'Infrastructure as Code.</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="display">Modèles de services</h2>
+      <div class="cols">
+        <div><h3>SaaS, Software as a Service</h3><p>Applications complètes hébergées dans le cloud et accessibles via un simple navigateur.</p><p class="ex">Microsoft 365, Google Workspace, Salesforce</p></div>
+        <div><h3>PaaS, Platform as a Service</h3><p>Environnement complet pour les développeurs, sans gestion de l'infrastructure sous-jacente.</p><p class="ex">AWS Elastic Beanstalk, Heroku, Azure App Service</p></div>
+        <div><h3>IaaS, Infrastructure as a Service</h3><p>Location de serveurs virtualisés, de réseaux et d'espaces de stockage bruts à distance.</p><p class="ex">AWS EC2, Azure VMs, Google Compute Engine</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="display">Modèles de déploiement</h2>
+      <div class="cols">
+        <div><h3>Cloud public</h3><p>Ressources partagées entre plusieurs organisations, chez un grand fournisseur (AWS, Azure, GCP, IBM).</p></div>
+        <div><h3>Cloud privé</h3><p>Infrastructure réservée à une seule entreprise, dans son propre datacenter ou externalisée avec un accès dédié.</p></div>
+        <div><h3>Cloud hybride</h3><p>Combinaison d'un cloud privé et d'un cloud public reliés de façon sécurisée. Le modèle le plus répandu en entreprise.</p></div>
+        <div><h3>Multicloud</h3><p>Plusieurs fournisseurs utilisés ensemble pour éviter le verrouillage (vendor lock-in) et gagner en résilience.</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="display">Chiffres clés</h2>
+      <div class="figures">
+        <div><div class="display num">~30 %</div><p class="label">Part du marché mondial détenue par Amazon Web Services</p></div>
+        <div><div class="display num">500 Md$</div><p class="label">Volume du marché mondial du cloud en 2024</p></div>
+        <div><div class="display num">90 %</div><p class="label">Des entreprises du CAC 40 utilisent une architecture cloud</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="display">Outil et sources</h2>
+      <div class="prose">
+        <h3>Veille automatisée</h3>
+        <p>J'ai d'abord utilisé l'agrégateur RSS Feedly, puis je l'ai remplacé par une tâche planifiée hebdomadaire. Chaque vendredi, elle interroge les sources ci-dessous, retient l'article le plus utile pour un administrateur systèmes et réseaux, et le résume. Le site est hébergé sur GitHub et déployé par Netlify : chaque nouvel article ajouté au fichier veille.json met le site à jour sans intervention.</p>
+      </div>
+      <ul class="sources">
+        <li><a href="https://www.lemondeinformatique.fr" target="_blank" rel="noopener"><strong>Le Monde Informatique</strong><span>Flux RSS Cloud Computing</span></a></li>
+        <li><a href="https://www.cncf.io" target="_blank" rel="noopener"><strong>Cloud Native Computing Foundation</strong><span>Kubernetes et cloud native</span></a></li>
+        <li><a href="https://www.cloudactu.fr" target="_blank" rel="noopener"><strong>Cloud Actu</strong><span>Actualités françaises et internationales</span></a></li>
+        <li><a href="https://www.infoq.com" target="_blank" rel="noopener"><strong>InfoQ</strong><span>Retours d'expérience et architectures</span></a></li>
+        <li><a href="https://aws.amazon.com/fr/blogs/france/" target="_blank" rel="noopener"><strong>AWS Blog France</strong><span>Annonces et bonnes pratiques AWS</span></a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<!-- MISSIONS -->
+<main id="page-dossier" class="page">
+  <div class="wrap">
+    <header class="page-head">
+      <h1 class="display">Missions</h1>
+      <div class="sub">
+        <strong>Épreuve E5, dossier professionnel</strong>
+        <p>Six réalisations professionnelles effectuées pendant mon BTS SIO SISR : réseau Cisco, sécurité et supervision d'infrastructure, gestion de parc avec GLPI, et administration système en entreprise chez Klesia.</p>
+      </div>
+    </header>
+
+    <div class="filters" role="group" aria-label="Filtrer les missions">
+      <button class="filter-btn active" onclick="filterMissions('all', this)">Toutes (6)</button>
+      <button class="filter-btn" onclick="filterMissions('klesia', this)">Entreprise Klesia (2)</button>
+      <button class="filter-btn" onclick="filterMissions('cisco', this)">Réseau Cisco (2)</button>
+      <button class="filter-btn" onclick="filterMissions('infra', this)">Infrastructure et supervision (2)</button>
+    </div>
+
+    <article class="mission" data-category="cisco" id="mission-1">
+      <div class="display n">01</div>
+      <div>
+        <p class="kind">Situation de formation, Cisco CCNA</p>
+        <h2>Infrastructure réseau VLAN avec routage inter-VLAN</h2>
+        <ul class="tags"><li>Cisco Packet Tracer</li><li>Routeur Cisco 2911</li><li>Switch Cisco 2950T-24</li><li>IEEE 802.1Q (Dot1Q)</li><li>PuTTY console</li></ul>
+        <p class="obj">Créer deux réseaux virtuels distincts (VLAN 2 et VLAN 3) pour deux postes clients, et permettre leur communication via un routeur Cisco mono-interface (router-on-a-stick).</p>
+        <ul class="done">
+          <li>Création et segmentation des VLAN sur le commutateur (VLAN 2 sur fa0/1-10, VLAN 3 sur fa0/11-15).</li>
+          <li>Configuration du port trunk (802.1Q) entre le commutateur et le routeur Cisco 2911.</li>
+          <li>Création des sous-interfaces sur le routeur avec l'encapsulation Dot1Q correspondante.</li>
+          <li>Adressage IP statique des postes clients (192.168.2.1 et 192.168.3.1).</li>
+          <li>Tests de connectivité : ping réussi entre les VLAN, sans perte de paquets.</li>
+          <li>Reproduction en laboratoire physique avec connexion console PuTTY (RS-232 / COM).</li>
+        </ul>
+        <a class="btn" href="docs/rapport_pdf.pdf" target="_blank" rel="noopener">Compte rendu (PDF)</a>
+      </div>
+    </article>
+
+    <article class="mission" data-category="cisco" id="mission-2">
+      <div class="display n">02</div>
+      <div>
+        <p class="kind">Situation de formation, routage et WAN</p>
+        <h2>Routage inter-VLAN avec liaison WAN</h2>
+        <ul class="tags"><li>Routeurs Cisco 2911</li><li>Switch Cisco 2950T</li><li>Liaison WAN série /30</li><li>2 machines virtuelles</li><li>Draw.io</li></ul>
+        <p class="obj">Mettre en place un réseau d'entreprise avec routeurs, switch et deux postes virtuels : routage inter-VLAN (VLAN 10 et 11) et interconnexion WAN point à point entre deux routeurs.</p>
+        <ul class="done">
+          <li>Création des VLAN 10 et 11 (ports fa0/10 et fa0/11) et trunk sur la liaison montante vers le routeur (g0/1).</li>
+          <li>Sous-interfaces du routeur en encapsulation 802.1Q et passerelles par défaut.</li>
+          <li>Adressage des LAN : VLAN 10 en 192.168.10.0/24, VLAN 11 en 192.168.11.0/24.</li>
+          <li>Liaison WAN entre deux routeurs en sous-réseau point à point /30 (10.0.0.1 et 10.0.0.2).</li>
+          <li>Tables de routage, règles du pare-feu Windows et validation par ping (0 % de perte).</li>
+        </ul>
+        <div class="problem"><b>Problématique</b>Comment garantir un routage inter-VLAN étanche et performant entre plusieurs réseaux locaux via un équipement centralisé, tout en reliant un site distant par une liaison WAN ?</div>
+        <a class="btn" href="docs/compte_rendu_21_11_1.pdf" target="_blank" rel="noopener">Compte rendu (PDF)</a>
+      </div>
+    </article>
+
+    <article class="mission" data-category="klesia" id="mission-3">
+      <div class="display n">03</div>
+      <div>
+        <p class="kind">Situation en entreprise, Klesia</p>
+        <h2>Gestion Active Directory et Microsoft Intune</h2>
+        <ul class="tags"><li>Active Directory (AD DS)</li><li>Microsoft Intune</li><li>ServiceNow</li><li>Windows Server 2019</li></ul>
+        <p class="obj">Assurer l'administration courante des identités, des accès aux applications métiers et du parc de postes au sein de la DSI de Klesia, groupe majeur de protection sociale, via l'Active Directory et Microsoft Intune.</p>
+        <ul class="done">
+          <li>Cycle de vie des utilisateurs : création des comptes AD des nouveaux collaborateurs et rattachement aux unités d'organisation (OU).</li>
+          <li>Habilitations : affectation aux groupes de sécurité AD qui régissent l'accès aux applications métiers.</li>
+          <li>Incident critique : réintégration d'un utilisateur retiré par erreur d'un groupe applicatif, pour rétablir son accès immédiatement.</li>
+          <li>Gestion des appareils : vérification de la conformité des postes et déploiement d'applications via Intune.</li>
+          <li>Prise en charge et clôture des tickets ServiceNow dans le respect des SLA.</li>
+        </ul>
+        <div class="problem"><b>Problématique</b>Comment gérer de façon centralisée et sécurisée les habilitations et les postes de travail d'un grand groupe, sans interruption de service ?</div>
+        <a class="btn" href="docs/compte_rendu3.pdf" target="_blank" rel="noopener">Compte rendu (PDF)</a>
+      </div>
+    </article>
+
+    <article class="mission" data-category="klesia" id="mission-4">
+      <div class="display n">04</div>
+      <div>
+        <p class="kind">Situation en entreprise, Klesia</p>
+        <h2>Enrôlement d'un poste via Windows Autopilot</h2>
+        <ul class="tags"><li>Windows Autopilot</li><li>Microsoft Intune</li><li>PowerShell (Get-WindowsAutoPilotInfo)</li><li>Clé USB bootable</li></ul>
+        <p class="obj">Enrôler un ordinateur portable dans Microsoft Intune via Windows Autopilot, pour qu'il reçoive automatiquement le profil d'entreprise, les politiques de sécurité et les applications de Klesia dès son premier démarrage (zero-touch).</p>
+        <ul class="done">
+          <li>Tentative initiale via une image masterisée sur clé USB : échec, car le poste n'était pas reconnu dans la base Autopilot.</li>
+          <li>Diagnostic et extraction manuelle du hash matériel du poste via le script PowerShell <code>Get-WindowsAutoPilotInfo</code>.</li>
+          <li>Connexion au tenant Entra ID / Intune de Klesia et import du fichier CSV contenant le hash.</li>
+          <li>Attribution du profil de déploiement Autopilot et synchronisation.</li>
+          <li>Validation : réinitialisation du poste et application automatique des paramètres Klesia.</li>
+        </ul>
+        <div class="problem"><b>Problématique</b>Comment enrôler un poste non reconnu par Autopilot en important manuellement son empreinte matérielle, pour lui appliquer la configuration d'entreprise sans intervention lourde ?</div>
+        <a class="btn" href="docs/compte_rendu4.pdf" target="_blank" rel="noopener">Compte rendu (PDF)</a>
+      </div>
+    </article>
+
+    <article class="mission" data-category="infra" id="mission-5">
+      <div class="display n">05</div>
+      <div>
+        <p class="kind">Situation de formation, sécurité et supervision</p>
+        <h2>Pare-feu pfSense et supervision Zabbix</h2>
+        <ul class="tags"><li>pfSense 2.9.2</li><li>Zabbix 8.0</li><li>Zabbix Agent 2</li><li>Windows Server 2022</li><li>Debian</li><li>UTM</li></ul>
+        <p class="obj">Protéger et surveiller l'infrastructure Active Directory : un pare-feu pfSense sépare le réseau local de l'extérieur, et un serveur Zabbix surveille en continu le contrôleur de domaine Windows Server 2022.</p>
+        <ul class="done">
+          <li>pfSense avec deux interfaces : WAN (em0) en 192.168.64.20/24 et LAN (em1) en 192.168.1.1/24, administré via le webConfigurator depuis le LAN.</li>
+          <li>Déploiement d'un serveur Zabbix 8.0 (192.168.64.9) avec sa base de données et son interface web.</li>
+          <li>Supervision de Windows Server 2022 via Zabbix Agent 2 (port 10050) et le modèle « Windows by Zabbix agent » : 155 éléments collectés (CPU, mémoire, disque, réseau, AD, DNS, DHCP, Kerberos, Netlogon).</li>
+          <li>Profils d'utilisateurs aux droits adaptés (administrateur, technicien, observateur) et désactivation du compte invité.</li>
+          <li>Test du cycle d'alerte : incident « Zabbix agent is not available » provoqué, détecté puis résolu.</li>
+          <li>Sauvegarde compressée de la base Zabbix (.sql.gz) sur un autre serveur, dans un partage Windows Server.</li>
+        </ul>
+        <div class="problem"><b>Problématique</b>Comment filtrer le trafic entre le réseau interne et l'extérieur et être alerté d'une panne avant les utilisateurs, tout en limitant les droits d'accès à la supervision et en protégeant son historique ?</div>
+        <a class="btn" href="docs/compte_rendu5_pfsense_zabbix.pdf" target="_blank" rel="noopener">Compte rendu (PDF)</a>
+      </div>
+    </article>
+
+    <article class="mission" data-category="infra" id="mission-6">
+      <div class="display n">06</div>
+      <div>
+        <p class="kind">Situation de formation, Active Directory et GLPI</p>
+        <h2>Évolution de l'infrastructure AD et gestion de parc GLPI</h2>
+        <ul class="tags"><li>Windows Server 2022 (AD DS, DNS, DHCP, GPO)</li><li>GLPI 11</li><li>LDAP</li><li>Agent GLPI 1.21</li><li>GLPI Inventory et IP Addressing</li><li>PowerShell</li><li>Debian 12</li><li>UTM</li></ul>
+        <p class="obj">Faire évoluer l'infrastructure d'Insta Paris (domaine insta.local et GLPI 11) pour mieux servir les utilisateurs : authentification centralisée, gestion des incidents, inventaire automatisé du parc et suivi du plan d'adressage IP.</p>
+        <ul class="done">
+          <li>Diagnostic et correction du réseau : les 3 VM regroupées sur 192.168.64.0/24, DNS des clients pointé vers le contrôleur de domaine et redirecteur DNS pour l'accès Internet.</li>
+          <li>Création de l'utilisateur Lucas Moreau dans l'OU Utilisateurs, dans le respect de la stratégie de mot de passe du domaine.</li>
+          <li>Synchronisation de GLPI avec l'Active Directory via LDAP et connexion avec le compte AD ; compte super-administrateur protégé par MFA (TOTP).</li>
+          <li>Cycle de vie complet du ticket « Disque dur saturé » : Nouveau, Attribué, Résolu puis Clos, avec trois profils (Self-Service, Technician, Super-Admin).</li>
+          <li>Déclaration du routeur Cisco 2911 et du switch Catalyst 2960 dans le parc GLPI, avec ports réseau et adresses IP.</li>
+          <li>Déploiement automatique de l'agent GLPI 1.21 par GPO (partage SMB, script de démarrage, msiexec) sur l'OU Postes : le poste Windows 11 remonte seul dans l'inventaire (146 logiciels, 14 composants).</li>
+          <li>Rapport du plan d'adressage avec le plugin IP Addressing : 3 IP affectées, 251 libres, aucun doublon.</li>
+        </ul>
+        <div class="problem"><b>Problématique</b>Comment centraliser l'authentification, automatiser l'inventaire du parc et le suivi des incidents en s'appuyant sur l'Active Directory existant, tout en sécurisant l'accès à l'outil de gestion ?</div>
+        <a class="btn" href="docs/compte_rendu6_ad_glpi.pdf" target="_blank" rel="noopener">Compte rendu (PDF)</a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<!-- E6 -->
+<main id="page-e6" class="page">
+  <div class="wrap">
+    <header class="page-head">
+      <h1 class="display">Épreuve E6</h1>
+      <div class="sub">
+        <strong>Administration des systèmes et des réseaux, épreuve pratique et orale</strong>
+        <p>L'épreuve E6 évalue la capacité à intervenir sur des infrastructures systèmes et réseaux, dans des contextes professionnels réels ou simulés. Elle valide la rigueur technique, l'analyse des besoins, la justification des choix d'architecture et la qualité de la communication orale.</p>
+      </div>
+    </header>
+    <section class="block">
+      <ul class="checks">
+        <li>Intervenir sur des situations professionnelles réelles</li>
+        <li>Expliquer et documenter la démarche technique</li>
+        <li>Justifier les choix d'équipements et d'architectures</li>
+        <li>Diagnostiquer les incidents et proposer des solutions pérennes</li>
+      </ul>
+    </section>
+    <div class="download">
+      <div>
+        <h3 class="display">Fiche descriptive n°1</h3>
+        <p>Déploiement d'une infrastructure Active Directory avec DNS, DHCP, GPO et gestion de parc via GLPI (Insta Paris).</p>
+      </div>
+      <a class="btn solid" href="docs/fiche_descriptive.pdf" target="_blank" rel="noopener">Télécharger (PDF)</a>
+    </div>
+    <div class="download">
+      <div>
+        <h3 class="display">Fiche descriptive n°2</h3>
+        <p>Supervision Zabbix segmentée dans un VLAN dédié via pfSense (Insta Paris, 2026) : routage inter-VLAN et filtrage, supervision de Windows Server 2022 et Debian via Zabbix Agent 2, alertes et seuils, sauvegarde automatisée de la base MariaDB.</p>
+      </div>
+      <a class="btn solid" href="docs/fiche_descriptive2_zabbix.pdf" target="_blank" rel="noopener">Télécharger (PDF)</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="display big">Boua Aurel</div>
+    <p>Portfolio BTS SIO SISR, session 2027<br>© 2027 Boua Aurel</p>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Remonter en haut de page" onclick="window.scrollTo({top:0, behavior:'smooth'})">Haut</button>
+
+<script>
+function toggleMenu(btn) {
+  const open = document.querySelector('.nav-links').classList.toggle('open');
+  btn.setAttribute('aria-expanded', open);
+  btn.textContent = open ? 'Fermer' : 'Menu';
+}
+
+function showPage(name) {
+  const target = document.getElementById('page-' + (name || 'accueil')) || document.getElementById('page-accueil');
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  target.classList.add('active');
+  const links = document.querySelector('.nav-links');
+  links.classList.remove('open');
+  const burger = document.querySelector('.burger');
+  burger.setAttribute('aria-expanded', 'false'); burger.textContent = 'Menu';
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.toggle('nav-active', a.dataset.nav === name));
+  window.scrollTo({ top: 0 });
+}
+
+function route() { showPage(location.hash.replace('#', '') || 'accueil'); }
+window.addEventListener('hashchange', route);
+window.addEventListener('DOMContentLoaded', route);
+
+function filterMissions(category, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('.mission').forEach(card => {
+    card.style.display = (category === 'all' || card.dataset.category === category) ? '' : 'none';
+  });
+}
+
+window.addEventListener('scroll', () => {
+  document.getElementById('backToTop').classList.toggle('show', window.scrollY > 400);
+});
+
+// Fil de veille : lit veille.json (une entrée ajoutée chaque vendredi)
+function frDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  const mois = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  return d + ' ' + mois[m - 1] + ' ' + y;
+}
+function esc(s) { const e = document.createElement('span'); e.textContent = s || ''; return e.innerHTML; }
+fetch('veille.json', { cache: 'no-store' })
+  .then(r => r.ok ? r.json() : [])
+  .then(items => {
+    if (!Array.isArray(items) || !items.length) return;
+    items.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    document.getElementById('feed').innerHTML = items.slice(0, 12).map(it => `
+      <article>
+        <time datetime="${esc(it.date)}">${esc(frDate(it.date))}</time>
+        <div>
+          <h3><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.titre)}</a></h3>
+          <p class="src">${esc(it.source)}</p>
+          <p>${esc(it.resume)}</p>
+        </div>
+      </article>`).join('');
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>
