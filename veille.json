@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "date": "2026-12-01",
+    "titre": "AWS re:Invent 2026 : innovations IA, actualités et lancements AWS",
+    "source": "About Amazon (AWS)",
+    "url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+    "resume": "Lors de sa conférence annuelle re:Invent à Las Vegas, AWS a mis l'accent sur les agents d'IA capables d'agir seuls, et sur les moyens de les encadrer : règles vérifiées automatiquement et plafonds de dépenses par utilisateur. AWS a aussi présenté de nouvelles puces (Trainium3, Graviton5) et des services pour les données, la sécurité et le déploiement d'applications."
+  }
+]
